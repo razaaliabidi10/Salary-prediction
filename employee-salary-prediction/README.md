@@ -3,8 +3,9 @@
 A machine learning application that estimates the yearly salary (USD) of a professional software developer.
 Built for Task 04 of the Devixo Solutions AI/ML Internship.
 
-**Author:** Your Name
-**Live app:** add your Streamlit link here
+**Author:** Raza ali
+
+**Live app:** [add your Streamlit link here](https://salary-prediction-e9atapp33wq9ancrkrujwmu.streamlit.app/)
 
 ## Objective
 Take a user's details, process them, predict a salary and show it in an interactive interface.
