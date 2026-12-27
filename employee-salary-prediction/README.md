@@ -4,8 +4,7 @@ A machine learning application that estimates the yearly salary (USD) of a profe
 Built for Task 04 of the Devixo Solutions AI/ML Internship.
 
 **Author:** Raza ali
-
-**Live app:** [add your Streamlit link here](https://salary-prediction-e9atapp33wq9ancrkrujwmu.streamlit.app/)
+**Live app:**  (https://salary-prediction-e9atapp33wq9ancrkrujwmu.streamlit.app/)
 
 ## Objective
 Take a user's details, process them, predict a salary and show it in an interactive interface.
