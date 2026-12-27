@@ -1,6 +1,7 @@
-import json
+ import json
 from pathlib import Path
 
+import altair as alt
 import joblib
 import pandas as pd
 import streamlit as st
@@ -49,7 +50,7 @@ with predict_tab:
         left, right = st.columns(2)
         with left:
             country = choice("Country", "country", "United States of America")
-            education = choice("Education", "education", "")
+            education = choice("Education", "education", next(v for v in meta["options"]["education"] if v.startswith("Bachelor")))
             job_role = choice("Job role", "job_role", "Developer, full-stack")
             company_size = choice("Company size", "company_size", "20 to 99 employees")
         with right:
@@ -106,7 +107,11 @@ with data_tab:
                               default=["United States of America", "Germany", "India", "Pakistan"])
     if selected:
         compare = data[data.country.isin(selected)].groupby("country").salary_usd.median()
-        st.bar_chart(compare, horizontal=True, x_label="Median salary (USD)", y_label="")
+        bars = alt.Chart(compare.reset_index()).mark_bar().encode(
+            x=alt.X("salary_usd:Q", title="Median salary (USD)", axis=alt.Axis(format="$,.0f")),
+            y=alt.Y("country:N", title=None, sort="-x", axis=alt.Axis(labelLimit=320)),
+            tooltip=["country", alt.Tooltip("salary_usd:Q", format="$,.0f", title="Median salary")])
+        st.altair_chart(bars)
     charts = {
         "Salary distribution": "01_salary_distribution", "Salary by country": "03_salary_by_country",
         "Experience trend": "05_experience_trend", "Salary by job role": "07_salary_by_job_role",
